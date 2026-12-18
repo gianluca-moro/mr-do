@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#120a16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Burrow Blitz</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <div id="game">
+        <header id="hud">
+          <div class="hud-item"><span class="lbl">SCORE</span><span id="hud-score" class="val">000000</span></div>
+          <div class="hud-item"><span class="lbl">HI</span><span id="hud-hi" class="val">000000</span></div>
+          <div class="hud-item"><span class="lbl">LV</span><span id="hud-level" class="val">1</span></div>
+          <div class="hud-item"><span id="hud-lives" class="val lives">♥♥</span></div>
+          <div class="hud-item spark-wrap" title="Spark charge"><span id="hud-spark" class="spark-meter"></span></div>
+          <div class="hud-buttons">
+            <button id="btn-mute" class="hud-btn" type="button" tabindex="-1" aria-label="Toggle sound">🔊</button>
+            <button id="btn-pause" class="hud-btn" type="button" tabindex="-1" aria-label="Pause">❚❚</button>
+          </div>
+        </header>
+        <div id="field">
+          <canvas id="canvas"></canvas>
+          <div id="overlay" class="show">
+            <section id="panel-title" class="panel">
+              <h1 class="logo"><span>BURROW</span><span>BLITZ</span></h1>
+              <p class="tag">Dig. Dodge. Drop boulders.</p>
+              <ul class="howto">
+                <li><b class="gem-ico"></b>Collect every gem <em>or</em> defeat every beetle</li>
+                <li><b class="rock-ico"></b>Dig under boulders to crush beetles</li>
+                <li><b class="spark-ico"></b>Throw your bouncing spark, then catch it</li>
+                <li><b class="shroom-ico"></b>Eat the glowcap to devour beetles</li>
+              </ul>
+              <p class="keys kbd-only">Arrows / WASD move · Space throw · P pause · M mute</p>
+              <p class="keys touch-only">Joystick to move · ✦ button to throw</p>
+              <button class="big-btn" type="button" data-action="start" tabindex="-1">
+                <span class="kbd-only">PRESS ENTER</span><span class="touch-only">TAP TO PLAY</span>
+              </button>
+              <p class="hi-line">HI SCORE <span id="title-hi">000000</span></p>
+            </section>
+            <section id="panel-pause" class="panel" hidden>
+              <h2>PAUSED</h2>
+              <button class="big-btn" type="button" data-action="resume" tabindex="-1">RESUME</button>
+              <p class="keys kbd-only">Press P or Enter to continue</p>
+            </section>
+            <section id="panel-over" class="panel" hidden>
+              <h2>GAME OVER</h2>
+              <p class="score-line">SCORE <span id="final-score">000000</span></p>
+              <p class="score-line">BEST <span id="final-hi">000000</span></p>
+              <button class="big-btn" type="button" data-action="start" tabindex="-1">
+                <span class="kbd-only">PRESS ENTER</span><span class="touch-only">PLAY AGAIN</span>
+              </button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="controls">
+      <div id="joy">
+        <div id="joy-base" aria-label="Joystick">
+          <span class="arr up"></span><span class="arr right"></span><span class="arr down"></span><span class="arr left"></span>
+          <div id="joy-knob"></div>
+        </div>
+      </div>
+      <div id="buttons">
+        <button id="btn-fire" type="button" tabindex="-1" aria-label="Throw spark">✦</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
