@@ -40,7 +40,7 @@
                 <li><b class="shroom-ico"></b>Eat the glowcap to devour beetles</li>
               </ul>
               <p class="keys kbd-only">Arrows / WASD move · Space throw · P pause · M mute</p>
-              <p class="keys touch-only">Joystick to move · ✦ button to throw</p>
+              <p class="keys touch-only">Arrow buttons to move · ✦ button to throw</p>
               <button class="big-btn" type="button" data-action="start" tabindex="-1">
                 <span class="kbd-only">PRESS ENTER</span><span class="touch-only">TAP TO PLAY</span>
               </button>
@@ -64,11 +64,11 @@
       </div>
     </main>
     <div id="controls">
-      <div id="joy">
-        <div id="joy-base" aria-label="Joystick">
-          <span class="arr up"></span><span class="arr right"></span><span class="arr down"></span><span class="arr left"></span>
-          <div id="joy-knob"></div>
-        </div>
+      <div id="dpad" aria-label="Direction buttons">
+        <button class="dir up" type="button" tabindex="-1" data-dir="0" aria-label="Up"></button>
+        <button class="dir left" type="button" tabindex="-1" data-dir="3" aria-label="Left"></button>
+        <button class="dir right" type="button" tabindex="-1" data-dir="1" aria-label="Right"></button>
+        <button class="dir down" type="button" tabindex="-1" data-dir="2" aria-label="Down"></button>
       </div>
       <div id="buttons">
         <button id="btn-fire" type="button" tabindex="-1" aria-label="Throw spark">✦</button>

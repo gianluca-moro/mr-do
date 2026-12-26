@@ -21,7 +21,7 @@ Open `index.html` in a modern browser. It also works from `file://`, or you can 
 ## Controls
 | Action | Keyboard | Touch |
 |---|---|---|
-| Move | Arrows / WASD | Virtual joystick |
+| Move | Arrows / WASD | On-screen arrow buttons |
 | Throw spark | Space / Z / X | ✦ button |
 | Start | Enter | Tap |
 | Pause | P / Esc | ❚❚ button |
@@ -33,7 +33,7 @@ Open `index.html` in a modern browser. It also works from `file://`, or you can 
 - `css/style.css`: responsive layout (portrait and landscape, desktop and touch)
 - `js/levels.js`: maps and palettes
 - `js/audio.js`: synthesized sound effects and music
-- `js/input.js`: keyboard, joystick, and buttons
+- `js/input.js`: keyboard and touch buttons
 - `js/render.js`: canvas drawing
 - `js/game.js`: game logic
 - `js/main.js`: bootstrap, HUD, and main loop

@@ -54,54 +54,47 @@
       if (i >= 0) this.stack.splice(i, 1);
     }
 
-    bindJoystick(base, knob) {
-      let pid = null;
-      const setDir = (d) => {
-        this.joyDir = d;
-        base.dataset.dir = String(d);
-      };
-      const update = (e) => {
-        const r = base.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        const rad = r.width / 2;
-        const len = Math.hypot(dx, dy);
-        const max = rad * 0.55;
-        const k = len > max ? max / len : 1;
-        knob.style.transform = `translate(calc(-50% + ${dx * k}px), calc(-50% + ${dy * k}px))`;
-        if (len < rad * 0.16) { setDir(-1); return; }
-        const ax = Math.abs(dx), ay = Math.abs(dy);
-        let horizontal = ax > ay;
-        // Hysteresis near diagonals keeps the direction from flickering.
-        if (this.joyDir >= 0) {
-          const wasHorizontal = this.joyDir === 1 || this.joyDir === 3;
-          if (wasHorizontal && ay < ax * 1.25) horizontal = true;
-          else if (!wasHorizontal && ax < ay * 1.25) horizontal = false;
+    bindDpad(pad) {
+      // Pointer id -> pressed direction; the most recent press wins.
+      const active = new Map();
+      const refresh = () => {
+        const dirs = [...active.values()].filter((d) => d >= 0);
+        this.joyDir = dirs.length ? dirs[dirs.length - 1] : -1;
+        for (const btn of pad.querySelectorAll('.dir')) {
+          btn.classList.toggle('pressed', Number(btn.dataset.dir) === this.joyDir);
         }
-        setDir(horizontal ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
       };
-      const end = (e) => {
-        if (e.pointerId !== pid) return;
-        pid = null;
-        setDir(-1);
-        knob.style.transform = 'translate(-50%, -50%)';
+      // Sliding a finger onto another button switches direction.
+      const dirAt = (e) => {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const btn = el && el.closest('#dpad .dir');
+        return btn ? Number(btn.dataset.dir) : -1;
       };
-      base.addEventListener('pointerdown', (e) => {
+      pad.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        if (pid !== null) return;
-        pid = e.pointerId;
-        try { base.setPointerCapture(pid); } catch (_) { /* ignore */ }
+        try { pad.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
         this.emit('any');
-        update(e);
+        active.delete(e.pointerId);
+        active.set(e.pointerId, dirAt(e));
+        refresh();
       });
-      base.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== pid) return;
+      pad.addEventListener('pointermove', (e) => {
+        if (!active.has(e.pointerId)) return;
         e.preventDefault();
-        update(e);
+        const d = dirAt(e);
+        if (d !== active.get(e.pointerId)) {
+          active.delete(e.pointerId);
+          active.set(e.pointerId, d);
+          refresh();
+        }
       });
-      base.addEventListener('pointerup', end);
-      base.addEventListener('pointercancel', end);
-      base.addEventListener('lostpointercapture', end);
+      const end = (e) => {
+        if (active.delete(e.pointerId)) refresh();
+      };
+      pad.addEventListener('pointerup', end);
+      pad.addEventListener('pointercancel', end);
+      pad.addEventListener('lostpointercapture', end);
+      pad.addEventListener('contextmenu', (e) => e.preventDefault());
     }
 
     bindButton(el, name) {

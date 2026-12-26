@@ -60,7 +60,7 @@
   document.addEventListener('gesturestart', (e) => e.preventDefault());
 
   // ---------- controls ----------
-  input.bindJoystick($('joy-base'), $('joy-knob'));
+  input.bindDpad($('dpad'));
   input.bindButton($('btn-fire'), 'fire');
 
   const canStart = () => game.state === 'title' || (game.state === 'gameover' && game.overT > 1);
